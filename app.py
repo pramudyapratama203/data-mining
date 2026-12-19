@@ -370,13 +370,9 @@ def format_idr(value: float) -> str:
 
 
 with st.sidebar:
-    st.markdown("## Kontrol Dashboard")
-    st.caption("Final Project Data Mining - Association Rules Analysis")
-
-    with st.expander("Upload Dataset (Opsional)", expanded=False):
+    with st.expander("Upload Dataset", expanded=True):
         st.caption(
-            "Jika dataset sudah tersedia di folder `data/Anonymous Transactional Dataset/`, "
-            "dashboard akan memuatnya secara otomatis."
+            "Silakan upload file ZIP dataset atau upload kedua file CSV di bawah ini."
         )
         uploaded_zip = st.file_uploader("Upload ZIP dataset", type=["zip"])
         uploaded_tx = st.file_uploader("Atau upload Transactions.csv", type=["csv"])
@@ -391,7 +387,26 @@ try:
             uploaded_tx.getvalue(), uploaded_pr.getvalue()
         )
     else:
-        tx_raw, pr_raw, source_label = load_raw_data()
+        st.markdown(
+            '<div class="main-title">Analisis Pola Pembelian Coffee Shop dengan Association Rules</div>',
+            unsafe_allow_html=True,
+        )
+        st.markdown(
+            '<div class="sub-title">'
+            'Dibuat oleh Kelompok 7:<br>'
+            'Devano Agastya H (24082010133) | '
+            'Farel Fazriel Marbella (24082010159) | '
+            'Putu Pramudya Pratama (24082010113) | '
+            'Dwiki Aulia Rahman (24082010153)'
+            '</div>',
+            unsafe_allow_html=True,
+        )
+        st.info(
+            "Dataset belum diupload. Silakan upload file **ZIP dataset** atau kedua file "
+            "**Transactions.csv** dan **Products.csv** di panel kiri. "
+            "Setelah diupload, semua hasil analisis dan grafik akan muncul otomatis."
+        )
+        st.stop()
 except Exception as exc:
     st.error(f"Gagal memuat dataset: {exc}")
     st.stop()
@@ -428,9 +443,6 @@ with st.sidebar:
         help="Berguna untuk menganalisis pendapatan aktual dari transaksi berbayar.",
     )
 
-    st.divider()
-    st.caption("Disusun sesuai *Panduan Final Project Data Mining* (CRISP-DM).")
-
 
 if not selected_outlets:
     st.warning("Pilih minimal satu outlet pada sidebar.")
@@ -458,12 +470,18 @@ if tx_f.empty:
 
 
 st.markdown(
-    '<div class="main-title">Analisis Pola Pembelian Coffee Shop (Association Rules)</div>',
+    '<div class="main-title">Analisis Pola Pembelian Coffee Shop dengan Association Rules</div>',
     unsafe_allow_html=True,
 )
 st.markdown(
-    '<div class="sub-title">Final Project Data Mining - Anonymous Transactional Dataset '
-    f'({start_date.strftime("%d %b %Y")} s.d. {end_date.strftime("%d %b %Y")})</div>',
+    '<div class="sub-title">'
+    f'Periode {start_date.strftime("%d %b %Y")} s.d. {end_date.strftime("%d %b %Y")}<br>'
+    'Dibuat oleh Kelompok 7: '
+    'Devano Agastya H (24082010133) | '
+    'Farel Fazriel Marbella (24082010159) | '
+    'Putu Pramudya Pratama (24082010113) | '
+    'Dwiki Aulia Rahman (24082010153)'
+    '</div>',
     unsafe_allow_html=True,
 )
 
@@ -528,11 +546,6 @@ with tabs[0]:
             - **Pengujian**: Memisahkan data lama dan data baru agar hasil tidak menipu.
             """
         )
-
-    st.info(
-        f"**Sumber Dataset:** `Anonymous Transactional Dataset` (`Transactions.csv` dan `Products.csv`), "
-        f"dimuat dari `{source_label}`. Link sumber asli dataset dicantumkan di laporan PDF."
-    )
 
 
 with tabs[1]:
