@@ -235,6 +235,7 @@ def prepare_data(tx_raw: pd.DataFrame, pr_raw: pd.DataFrame) -> dict:
     }
 
 
+@st.cache_data(show_spinner=False)
 def run_association_mining(
     baskets: list[list[str]],
     algorithm: str,
@@ -901,14 +902,18 @@ with tabs[3]:
             max_len=2,
         )
         other_algo = "Apriori" if algorithm == "FP-Growth" else "FP-Growth"
-        _, _, elapsed_other = run_association_mining(
-            baskets=baskets,
-            algorithm=other_algo,
-            min_support=min_support,
-            min_confidence=min_confidence,
-            min_lift=min_lift,
-            max_len=2,
-        )
+        if analysis_level == "Kategori Produk":
+            _, _, elapsed_other = run_association_mining(
+                baskets=baskets,
+                algorithm=other_algo,
+                min_support=min_support,
+                min_confidence=min_confidence,
+                min_lift=min_lift,
+                max_len=2,
+            )
+            delta_label = f"{other_algo}: {elapsed_other * 1000:.1f} ms"
+        else:
+            delta_label = "Mode cepat aktif"
 
     m1, m2, m3, m4 = st.columns(4)
     m1.metric("Jumlah Keranjang Dianalisis", f"{len(baskets):,}")
@@ -917,7 +922,7 @@ with tabs[3]:
     m4.metric(
         f"Waktu {algorithm}",
         f"{elapsed_main * 1000:.1f} ms",
-        f"{other_algo}: {elapsed_other * 1000:.1f} ms",
+        delta_label,
     )
 
     if analysis_level == "Item / Produk Spesifik":
